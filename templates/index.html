@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savor | Cafe & Bar Menu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">SAVOR <span>CAFE & BAR</span></div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}" class="active">Menu</a>
+            <a href="{{ url_for('admin') }}" class="admin-btn">+ Add Menu Item</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="hero">
+            <h1>Handcrafted Drinks & Artisan Bites</h1>
+            <p>Explore our fresh offerings below.</p>
+        </div>
+
+        <div class="filter-bar">
+            <a href="{{ url_for('index', category='All') }}" class="chip {% if active_category == 'All' %}active{% endif %}">All</a>
+            <a href="{{ url_for('index', category='Coffee & Tea') }}" class="chip {% if active_category == 'Coffee & Tea' %}active{% endif %}">☕ Coffee & Tea</a>
+            <a href="{{ url_for('index', category='Food & Mains') }}" class="chip {% if active_category == 'Food & Mains' %}active{% endif %}">🍽️ Food & Mains</a>
+            <a href="{{ url_for('index', category='Bar & Cocktails') }}" class="chip {% if active_category == 'Bar & Cocktails' %}active{% endif %}">🍸 Bar & Cocktails</a>
+            <a href="{{ url_for('index', category='Desserts') }}" class="chip {% if active_category == 'Desserts' %}active{% endif %}">🍰 Desserts</a>
+        </div>
+
+        <div class="menu-grid">
+            {% for item in items %}
+            <div class="menu-card">
+                <div class="card-header">
+                    <h3>{{ item['name'] }}</h3>
+                    <span class="price">${{ item['price'] }}</span>
+                </div>
+                <span class="badge">{{ item['category'] }}</span>
+                <p class="desc">{{ item['description'] }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>
